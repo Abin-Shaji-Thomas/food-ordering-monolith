@@ -3,7 +3,7 @@
 {% block content %}
 <section class="hero">
   <p class="eyebrow">ONLINE FOOD ORDERING SYSTEM</p>
-  <h1>Good food, just a few clicks away.</h1>
+  <h1>Order from your favourite restaurants.</h1>
   <p>Browse restaurants, choose food, place an order and track its progress.</p>
   {% if not session.get('user_id') %}<a class="button" href="{{ url_for('register') }}">Register to order</a>{% endif %}
 </section>
