@@ -1,4 +1,5 @@
 from flask import Flask, render_template, request, redirect, url_for, flash, session
+import os
 import sqlite3
 from pathlib import Path
 from datetime import datetime
@@ -7,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parent
 DB_PATH = BASE_DIR / "food_ordering.db"
 
 app = Flask(__name__)
-app.secret_key = "classroom-demo-secret-key"  # Change this for real deployments.
+app.secret_key = os.environ.get("SECRET_KEY") or os.urandom(32)
 
 def get_db():
     conn = sqlite3.connect(DB_PATH)
@@ -251,6 +252,7 @@ def logout():
     flash("You have been signed out.", "success")
     return redirect(url_for("home"))
 
+init_db()
+
 if __name__ == "__main__":
-    init_db()
-    app.run(debug=True, port=5000)
+    app.run(port=int(os.environ.get("PORT", 5000)))
