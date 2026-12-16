@@ -8,6 +8,12 @@
   {% if not session.get('user_id') %}<a class="button" href="{{ url_for('register') }}">Register to order</a>{% endif %}
 </section>
 <h2>Explore restaurants</h2>
+<form action="{{ url_for('home') }}" method="get">
+  <label for="restaurant-search">Search restaurants</label>
+  <input id="restaurant-search" name="q" type="search" value="{{ query }}">
+  <button class="button" type="submit">Search</button>
+  {% if query %}<a href="{{ url_for('home') }}">Clear</a>{% endif %}
+</form>
 <div class="cards">
   {% for restaurant in restaurants %}
   <article class="card">
@@ -16,6 +22,8 @@
     <p>{{ restaurant.location }}</p>
     <a class="button" href="{{ url_for('restaurant_menu', restaurant_id=restaurant.id) }}">View menu</a>
   </article>
+  {% else %}
+  <p>No restaurants found.</p>
   {% endfor %}
 </div>
 {% endblock %}

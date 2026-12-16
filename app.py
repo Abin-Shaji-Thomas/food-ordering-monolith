@@ -82,9 +82,11 @@ def inject_cart_count():
 
 @app.route("/")
 def home():
+    query = request.args.get('q', '').strip()
     with get_db() as db:
         restaurants = db.execute("SELECT * FROM restaurants ORDER BY name").fetchall()
-    return render_template("home.html", restaurants=restaurants)
+    restaurants = [restaurant for restaurant in restaurants if query.casefold() in restaurant['name'].casefold()]
+    return render_template('home.html', restaurants=restaurants, query=query)
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
